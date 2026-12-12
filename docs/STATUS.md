@@ -2969,3 +2969,11 @@ pytest selection, permissions and timeout are unchanged.
 CI qualification remains pending; no new physics, learning, or boxing result
 is claimed by this configuration change. Commands, versions and workflow hash:
 [`github-actions-runner-routing-20261212.json`](../artifacts/receipts/github-actions-runner-routing-20261212.json).
+
+The first exact-head attempt ran on `xbabe3-lan-4`, completed checkout and
+locked-runtime sync, then failed collection on two missing Python imports.
+The Test step now supplies the checkout root and `scripts/` through
+`PYTHONPATH`; test selection and assertions are unchanged. Local reproduction
+confirmed both original import errors, then all 29 focused audit-helper tests
+passed with the explicit paths. This is a source-path repair, not full Linux
+qualification; the next exact-head CI result remains required.

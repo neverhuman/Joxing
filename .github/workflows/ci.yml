@@ -50,4 +50,7 @@ jobs:
       - name: Sync locked runtime
         run: uv sync --project "$RUNTIME" --locked
       - name: Test
+        env:
+          # Audit tests import both scripts.* and standalone helpers in scripts/.
+          PYTHONPATH: ${{ github.workspace }}:${{ github.workspace }}/scripts
         run: uv run --project "$RUNTIME" --locked pytest -q -p no:cacheprovider --durations=15 tests grokbot/tests
