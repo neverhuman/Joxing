@@ -1,0 +1,32 @@
+{
+  "schema": "joxing.ci-runner-routing/v1",
+  "observed_at": "2026-12-12T08:59:41.992786+00:00",
+  "source_base_sha": "069942bde0462e868aa5b83e2a424afff1c75364",
+  "workflow": ".github/workflows/ci.yml",
+  "workflow_sha256": "869ec823111f471962eb57dc96c4bee9b542815d7c3f2cf145eff60bf5533a65",
+  "runner": {
+    "group": "neverhuman-lan",
+    "labels": [
+      "self-hosted",
+      "Linux",
+      "X64",
+      "lan-ci",
+      "ubuntu24"
+    ]
+  },
+  "preserved": [
+    "All existing triggers, permissions, timeouts, pinned actions, submodule checkout, locked runtime, thread limits and pytest selection."
+  ],
+  "validation": [
+    {
+      "command": "actionlint -oneline",
+      "version": "1.7.12",
+      "exit_code": 0
+    },
+    {
+      "command": "git diff --check",
+      "exit_code": 0
+    }
+  ],
+  "runtime_qualification": "Pending exact-head CI on the general fleet; no local runtime or research outcome is claimed."
+}
