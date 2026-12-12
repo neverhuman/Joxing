@@ -3,7 +3,7 @@
 #   uv run --project experiments/v0.0.11/runtime --locked pytest -q
 # with every BLAS/OpenMP pool pinned to one thread. CPU physics only; no
 # rendering, GPU, network model downloads or compute-host state is required.
-# MUJOCO_GL=disable: hosted runners have no EGL, and no test renders.
+# MUJOCO_GL=disable: general runner guests are headless, and no test renders.
 name: ci
 
 on:
@@ -30,7 +30,9 @@ env:
 
 jobs:
   tests:
-    runs-on: ubuntu-24.04
+    runs-on:
+      group: neverhuman-lan
+      labels: [self-hosted, Linux, X64, lan-ci, ubuntu24]
     timeout-minutes: 45
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
@@ -48,4 +50,7 @@ jobs:
       - name: Sync locked runtime
         run: uv sync --project "$RUNTIME" --locked
       - name: Test
+        env:
+          # Audit tests import both scripts.* and standalone helpers in scripts/.
+          PYTHONPATH: ${{ github.workspace }}:${{ github.workspace }}/scripts
         run: uv run --project "$RUNTIME" --locked pytest -q -p no:cacheprovider --durations=15 tests grokbot/tests

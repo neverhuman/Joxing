@@ -2956,3 +2956,24 @@ Exploratory read-only static probe scripts/audit_self_play_readiness.py:01failed
 Duringheartbeat before the new request, added unqualified parentdraft motor_run.py/train_motor_residual.py plus bounded motor_storage.py and extendedprivateworker/evaluation output credits. Three parentfoundationtests pass6.93s;combined9motorfoundationtests pass12.60s. Full local189tests passed170.04s; final full regression receipt follows after small parent attempted-row/uncertain-bound/partial-constructor cleanup refinements. No independentD2outcomeauditor ormachineprotocol exists yet, so no formallearninglaunched. Exactsource/protocol/workerfault/counter/PID qualification remains the current concrete task. No v10tag/nativecompetitiveclaim or changedpilotcriterion.
 
 Final current local regression receipt: **189passed163.78s**, Ruffpasses; exactsourcechecksums/local-validation-final.json in artifacts/reviews/2026-10-27. Fresh04:20:11UTCxbabe3ownedscanempty. No formalD2pilot ornativecompetitivegame launched.
+
+
+## 2026-12-12: GitHub Actions general runner routing
+
+The CPU source gate now requests the owned `neverhuman-lan` group with
+`self-hosted`, `Linux`, `X64`, `lan-ci` and `ubuntu24` labels. It has no
+GitHub-hosted fallback. Existing locked runtime, submodules, thread limits,
+pytest selection, permissions and timeout are unchanged.
+
+`actionlint -oneline` and `git diff --check` passed locally. Exact-head Linux
+CI qualification remains pending; no new physics, learning, or boxing result
+is claimed by this configuration change. Commands, versions and workflow hash:
+[`github-actions-runner-routing-20261212.json`](../artifacts/receipts/github-actions-runner-routing-20261212.json).
+
+The first exact-head attempt ran on `xbabe3-lan-4`, completed checkout and
+locked-runtime sync, then failed collection on two missing Python imports.
+The Test step now supplies the checkout root and `scripts/` through
+`PYTHONPATH`; test selection and assertions are unchanged. Local reproduction
+confirmed both original import errors, then all 29 focused audit-helper tests
+passed with the explicit paths. This is a source-path repair, not full Linux
+qualification; the next exact-head CI result remains required.

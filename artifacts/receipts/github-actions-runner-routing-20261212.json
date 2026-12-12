@@ -1,0 +1,57 @@
+{
+  "schema": "joxing.ci-runner-routing/v1",
+  "observed_at": "2026-12-12T08:59:41.992786+00:00",
+  "source_base_sha": "069942bde0462e868aa5b83e2a424afff1c75364",
+  "workflow": ".github/workflows/ci.yml",
+  "workflow_sha256": "4047c60d8797fded479a086a82b7c6042d27fa895fd99d6e72d53b0b2fa368d1",
+  "runner": {
+    "group": "neverhuman-lan",
+    "labels": [
+      "self-hosted",
+      "Linux",
+      "X64",
+      "lan-ci",
+      "ubuntu24"
+    ]
+  },
+  "preserved": [
+    "All existing triggers, permissions, timeouts, pinned actions, submodule checkout, locked runtime, thread limits and pytest selection."
+  ],
+  "validation": [
+    {
+      "command": "actionlint -oneline",
+      "version": "1.7.12",
+      "exit_code": 0
+    },
+    {
+      "command": "git diff --check",
+      "exit_code": 0
+    }
+  ],
+  "runtime_qualification": "First general-fleet run failed at import collection. Source-path repair has focused local proof; new exact-head Linux CI required.",
+  "updated_at": "2026-12-12T09:23:09.657100+00:00",
+  "first_runtime_attempt": {
+    "head_sha": "7cd8d090c8173f27ddec0db5b4f35f908610ba9a",
+    "run_url": "https://github.com/neverhuman/Joxing/actions/runs/48955444813",
+    "job_id": 150572231832,
+    "runner": "xbabe3-lan-4-20261212090619-13347",
+    "result": "failed",
+    "checkout": "passed",
+    "locked_runtime_sync": "passed",
+    "test_collection": "Two missing imports: historical_input_mirror and scripts."
+  },
+  "source_path_repair": {
+    "test_env": {
+      "PYTHONPATH": "${{ github.workspace }}:${{ github.workspace }}/scripts"
+    },
+    "selection_unchanged": true,
+    "local_focused_regression": {
+      "command": "PYTHONPATH=\"$PWD:$PWD/scripts\" /Users/bentaylor/Documents/ChatGPT/JOXING/experiments/v0.0.11/runtime/.venv/bin/pytest -q -p no:cacheprovider tests/test_historical_input_mirror.py tests/test_mac_replay.py",
+      "runtime": "Existing canonical locked-runtime interpreter read-only; Python3.12.12, pytest9.1.1, NumPy2.4.2. Source/tests from this isolated checkout.",
+      "baseline_without_path": "2 collection errors",
+      "with_explicit_paths": "29 passed in 0.17s",
+      "new_physics": 0,
+      "full_linux_qualification": false
+    }
+  }
+}
